@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7efe5">
+  <title>Soft Bloom Journal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Journal navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <div>
+          <p class="brand-title">Soft Bloom</p>
+          <p class="brand-subtitle">Personal Journal</p>
+        </div>
+      </div>
+      <nav class="nav-list" id="sideNav"></nav>
+      <div class="sidebar-card">
+        <span class="small-label">Today's Streak</span>
+        <strong id="sideStreak">0 days</strong>
+        <p>Small daily reflections become a softer, clearer life.</p>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Open navigation">Menu</button>
+        <div>
+          <p class="small-label" id="todayLabel">Today</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search">
+            <label class="sr-only" for="globalSearch">Search all journal entries</label>
+            <input id="globalSearch" type="search" placeholder="Search everything">
+          </div>
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle dark mode">Mode</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="tab-section active" id="dashboard" aria-labelledby="dashboardHeading">
+          <div class="hero-card">
+            <div>
+              <p class="small-label" id="dateHero">Today</p>
+              <h2 id="dashboardHeading">Welcome back, lovely.</h2>
+              <p class="hero-copy">A calm space for reflection, gratitude, goals, habits and gentle personal growth.</p>
+            </div>
+            <div class="streak-ring" aria-label="Current streak">
+              <span id="streakCount">0</span>
+              <small>day streak</small>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="dashboardStats"></div>
+
+          <div class="dashboard-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Quick Navigation</p>
+                  <h3>Choose your reflection space</h3>
+                </div>
+              </div>
+              <div class="quick-grid" id="quickCards"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Daily Progress</p>
+                  <h3>Today's gentle summary</h3>
+                </div>
+              </div>
+              <div class="progress-stack" id="dailyProgress"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="small-label">Statistics</p>
+                <h3>Growth at a glance</h3>
+              </div>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <canvas id="entriesChart" aria-label="Journal statistics chart"></canvas>
+              </div>
+              <div class="chart-card">
+                <canvas id="habitsChart" aria-label="Habit completion chart"></canvas>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="tab-section" id="daily" aria-labelledby="dailyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Daily Journal</p>
+              <h2 id="dailyHeading">Morning clarity, evening softness.</h2>
+            </div>
+            <button class="btn secondary" type="button" id="loadTodayBtn">Load today</button>
+          </div>
+
+          <form class="journal-form panel" id="dailyForm">
+            <div class="form-grid">
+              <label>Date
+                <input type="date" name="date" id="dailyDate">
+              </label>
+            </div>
+
+            <div class="form-split">
+              <fieldset>
+                <legend>Morning Section</legend>
+                <label>Three things I am grateful for
+                  <textarea name="morningGrateful" rows="4" placeholder="Write one per line"></textarea>
+                </label>
+                <label>One thing I am looking forward to
+                  <input type="text" name="lookingForward">
+                </label>
+                <label>Top three priorities today
+                  <textarea name="priorities" rows="4" placeholder="Write one per line"></textarea>
+                </label>
+                <label>Today's intention
+                  <input type="text" name="intention">
+                </label>
+                <label>One thing I want help with today
+                  <input type="text" name="helpWith">
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Evening Reflection</legend>
+                <label>Biggest achievement today
+                  <input type="text" name="achievement">
+                </label>
+                <label>Best moment today
+                  <input type="text" name="bestMoment">
+                </label>
+                <label>What I learned today
+                  <textarea name="learned" rows="3"></textarea>
+                </label>
+                <label>What could I improve tomorrow
+                  <textarea name="improve" rows="3"></textarea>
+                </label>
+                <label>Reflection notes
+                  <textarea name="reflection" rows="6"></textarea>
+                </label>
+              </fieldset>
+            </div>
+            <div class="form-footer">
+              <span id="dailySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save entry</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tab-section" id="gratitude" aria-labelledby="gratitudeHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Gratitude</p>
+              <h2 id="gratitudeHeading">Notice what is already blooming.</h2>
+            </div>
+          </div>
+          <div class="panel">
+            <form class="inline-form" id="gratitudeForm">
+              <input type="date" name="date" aria-label="Gratitude date">
+              <input type="text" name="text" placeholder="I am grateful for..." required>
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <input class="section-search" type="search" id="gratitudeSearch" placeholder="Search gratitude entries">
+            <div class="card-list" id="gratitudeList"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="goals" aria-labelledby="goalsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Goals</p>
+              <h2 id="goalsHeading">Plan softly, move steadily.</h2>
+            </div>
+          </div>
+          <div class="goal-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Short-Term Goals</h3>
+                <button class="btn small" type="button" data-action="add-goal" data-group="short">Add goal</button>
+              </div>
+              <div class="responsive-table" id="shortGoalsTable"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Long-Term Goals</h3>
+                <button class="btn small" type="button" data-action="add-goal" data-group="long">Add goal</button>
+              </div>
+              <div class="responsive-table" id="longGoalsTable"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="habits" aria-labelledby="habitsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Habits</p>
+              <h2 id="habitsHeading">Track the rituals that support you.</h2>
+            </div>
+          </div>
+          <div class="panel">
+            <form class="inline-form" id="habitForm">
+              <input type="text" name="name" placeholder="New habit name" required>
+              <button class="btn" type="submit">Add habit</button>
+            </form>
+            <div class="responsive-table" id="habitsTable"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="achievements" aria-labelledby="achievementsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Achievements</p>
+              <h2 id="achievementsHeading">Document your wins.</h2>
+            </div>
+            <button class="btn" type="button" id="addAchievementBtn">Add achievement</button>
+          </div>
+          <div class="panel responsive-table" id="achievementsTable"></div>
+        </section>
+
+        <section class="tab-section" id="weekly" aria-labelledby="weeklyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Weekly Review</p>
+              <h2 id="weeklyHeading">Reflect, reset, return.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="weeklyForm">
+            <div class="form-grid">
+              <label>Week starting
+                <input type="date" name="weekOf">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>What went well this week?
+                <textarea name="wentWell" rows="4"></textarea>
+              </label>
+              <label>What didn't go well?
+                <textarea name="notWell" rows="4"></textarea>
+              </label>
+              <label>What am I grateful for this week?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>What habit improved the most?
+                <textarea name="habitImproved" rows="4"></textarea>
+              </label>
+              <label>What habit needs improvement?
+                <textarea name="habitNeedsWork" rows="4"></textarea>
+              </label>
+              <label>What is my goal for next week?
+                <textarea name="nextGoal" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="weeklySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save review</button>
+            </div>
+          </form>
+          <div class="card-list" id="weeklyList"></div>
+        </section>
+
+        <section class="tab-section" id="monthly" aria-labelledby="monthlyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Monthly Review</p>
+              <h2 id="monthlyHeading">See the month with kinder eyes.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="monthlyForm">
+            <div class="form-grid">
+              <label>Review month
+                <input type="month" name="monthOf">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>Biggest wins this month
+                <textarea name="wins" rows="4"></textarea>
+              </label>
+              <label>Most meaningful moments
+                <textarea name="moments" rows="4"></textarea>
+              </label>
+              <label>What challenged me this month?
+                <textarea name="challenges" rows="4"></textarea>
+              </label>
+              <label>What did I learn about myself?
+                <textarea name="lessons" rows="4"></textarea>
+              </label>
+              <label>Which goals moved forward?
+                <textarea name="goalsMoved" rows="4"></textarea>
+              </label>
+              <label>What do I want to release?
+                <textarea name="release" rows="4"></textarea>
+              </label>
+              <label>What am I grateful for this month?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>Focus for next month
+                <textarea name="nextFocus" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="monthlySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save monthly review</button>
+            </div>
+          </form>
+          <div class="card-list" id="monthlyList"></div>
+        </section>
+
+        <section class="tab-section" id="yearly" aria-labelledby="yearlyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Yearly Review</p>
+              <h2 id="yearlyHeading">Honor the year you lived.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="yearlyForm">
+            <div class="form-grid">
+              <label>Review year
+                <input type="number" name="yearOf" min="1900" max="2200">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>My proudest achievements this year
+                <textarea name="achievements" rows="4"></textarea>
+              </label>
+              <label>Biggest lessons learned
+                <textarea name="lessons" rows="4"></textarea>
+              </label>
+              <label>How did I grow spiritually, emotionally or personally?
+                <textarea name="growth" rows="4"></textarea>
+              </label>
+              <label>What am I most grateful for this year?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>What habits supported me?
+                <textarea name="supportiveHabits" rows="4"></textarea>
+              </label>
+              <label>What do I want to leave behind?
+                <textarea name="leaveBehind" rows="4"></textarea>
+              </label>
+              <label>My word/theme for next year
+                <textarea name="nextTheme" rows="4"></textarea>
+              </label>
+              <label>Top goals for next year
+                <textarea name="nextGoals" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="yearlySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save yearly review</button>
+            </div>
+          </form>
+          <div class="card-list" id="yearlyList"></div>
+        </section>
+
+        <section class="tab-section" id="brain" aria-labelledby="brainHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Brain Dump</p>
+              <h2 id="brainHeading">A safe page for everything on your mind.</h2>
+            </div>
+            <button class="btn" type="button" id="newBrainEntryBtn">New entry</button>
+          </div>
+          <div class="brain-layout">
+            <aside class="panel brain-list-panel">
+              <input class="section-search" type="search" id="brainSearch" placeholder="Search brain dumps">
+              <input class="section-search" type="date" id="brainDateFilter" aria-label="Filter brain dumps by date">
+              <div class="card-list compact" id="brainList"></div>
+            </aside>
+            <section class="panel brain-editor-panel">
+              <div class="form-grid two">
+                <label>Title
+                  <input type="text" id="brainTitle" placeholder="Untitled thoughts">
+                </label>
+                <label>Tags
+                  <input type="text" id="brainTags" placeholder="mindset, ideas, faith">
+                </label>
+              </div>
+              <label>Date
+                <input type="date" id="brainDate">
+              </label>
+              <div class="editor-toolbar" aria-label="Rich text controls">
+                <button type="button" data-command="bold">Bold</button>
+                <button type="button" data-command="italic">Italic</button>
+                <button type="button" data-command="insertUnorderedList">List</button>
+              </div>
+              <div class="rich-editor" id="brainEditor" contenteditable="true" aria-label="Brain dump writing area"></div>
+              <p class="save-note" id="brainSaveStatus">Auto-saved locally</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="vision" aria-labelledby="visionHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Vision Board</p>
+              <h2 id="visionHeading">Collect the future you are growing into.</h2>
+            </div>
+            <button class="btn" type="button" id="addVisionBtn">Add card</button>
+          </div>
+          <div class="vision-grid" id="visionGrid"></div>
+        </section>
+
+        <section class="tab-section" id="wishlist" aria-labelledby="wishlistHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Wishlist</p>
+              <h2 id="wishlistHeading">Save the things you are dreaming of buying.</h2>
+            </div>
+            <button class="btn" type="button" id="addWishlistBtn">Add wish</button>
+          </div>
+          <div class="stats-grid" id="wishlistSummary"></div>
+          <div class="panel">
+            <input class="section-search" type="search" id="wishlistSearch" placeholder="Search wishlist items">
+            <div class="vision-grid" id="wishlistGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="money" aria-labelledby="moneyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Money</p>
+              <h2 id="moneyHeading">Organise income, spending and savings.</h2>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="form-grid">
+              <label>Planning month
+                <input type="month" id="moneyMonth">
+              </label>
+            </div>
+            <div class="stats-grid finance-summary" id="moneySummary"></div>
+          </section>
+
+          <div class="money-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Income</p>
+                  <h3>Money coming in</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="incomeForm">
+                <label>Source
+                  <input type="text" name="source" placeholder="Salary, side hustle, gift" required>
+                </label>
+                <label>Amount
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Date
+                  <input type="date" name="date">
+                </label>
+                <label>Note
+                  <input type="text" name="note" placeholder="Optional">
+                </label>
+                <button class="btn" type="submit">Add income</button>
+              </form>
+              <div class="card-list" id="incomeList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Expenses</p>
+                  <h3>Bills, treats and essentials</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="expenseForm">
+                <label>Expense
+                  <input type="text" name="name" placeholder="Rent, skincare, groceries" required>
+                </label>
+                <label>Category
+                  <select name="category">
+                    <option>Essentials</option>
+                    <option>Self Care</option>
+                    <option>Home</option>
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Fun</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label>Amount
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Date
+                  <input type="date" name="date">
+                </label>
+                <button class="btn" type="submit">Add expense</button>
+              </form>
+              <div class="card-list" id="expenseList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Savings</p>
+                  <h3>Saving pots and goals</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="savingForm">
+                <label>Saving goal
+                  <input type="text" name="goal" placeholder="Emergency fund, laptop, holiday" required>
+                </label>
+                <label>Saved this month
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Target amount
+                  <input type="number" name="target" min="0" step="0.01" placeholder="Optional">
+                </label>
+                <label>Note
+                  <input type="text" name="note" placeholder="Optional">
+                </label>
+                <button class="btn" type="submit">Add saving</button>
+              </form>
+              <div class="card-list" id="savingList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="selfcare" aria-labelledby="selfCareHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Self Care</p>
+              <h2 id="selfCareHeading">Plan the little routines that make you feel cared for.</h2>
+            </div>
+          </div>
+          <section class="panel">
+            <form class="form-grid two" id="selfCareForm">
+              <label>Ritual
+                <input type="text" name="name" placeholder="Hair wash day, skincare, reset room" required>
+              </label>
+              <label>Category
+                <select name="category">
+                  <option>Beauty</option>
+                  <option>Hair</option>
+                  <option>Body</option>
+                  <option>Home</option>
+                  <option>Mind</option>
+                  <option>Faith</option>
+                  <option>Health</option>
+                </select>
+              </label>
+              <label>Repeat day
+                <select name="day">
+                  <option>Any day</option>
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select>
+              </label>
+              <label>Next date
+                <input type="date" name="date" id="selfCareDate">
+              </label>
+              <label class="span-two">Notes
+                <textarea name="notes" rows="3" placeholder="Products, steps, timing, reminders"></textarea>
+              </label>
+              <button class="btn" type="submit">Add self care</button>
+            </form>
+          </section>
+          <div class="stats-grid" id="selfCareSummary"></div>
+          <div class="selfcare-grid" id="selfCareGrid"></div>
+        </section>
+
+        <section class="tab-section" id="settings" aria-labelledby="settingsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Settings</p>
+              <h2 id="settingsHeading">Make the journal yours.</h2>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="panel">
+              <h3>Profile</h3>
+              <form class="form-grid" id="settingsForm">
+                <label>Your name
+                  <input type="text" name="name" placeholder="Your name">
+                </label>
+                <label>Daily journal goal
+                  <input type="number" name="dailyGoal" min="1" max="10">
+                </label>
+              </form>
+            </section>
+            <section class="panel">
+              <h3>Data</h3>
+              <div class="button-stack">
+                <button class="btn" type="button" id="exportBtn">Export JSON</button>
+                <label class="btn secondary file-label" for="importFile">Import JSON</label>
+                <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+                <button class="btn danger" type="button" id="resetBtn">Reset journal</button>
+              </div>
+              <p class="save-note">Your entries are stored in this browser with localStorage.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <dialog class="modal" id="entryModal">
+    <form method="dialog" id="modalForm">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add item</h3>
+        <button class="icon-btn" type="button" id="closeModalBtn" aria-label="Close">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn secondary" type="button" id="cancelModalBtn">Cancel</button>
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="search-results" id="searchResults" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
